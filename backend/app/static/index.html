@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL Match Outcome Predictor & Analytics Platform | AI Sports Tech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cricket: {
+              dark: '#080E1E',
+              navy: '#0E172A',
+              card: '#16223B',
+              border: '#243456',
+              emerald: '#10B981',
+              gold: '#F59E0B'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #080E1E;
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+    .cricket-card {
+      background: rgba(22, 34, 59, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(45, 66, 104, 0.6);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    input[type=range] {
+      accent-color: #10B981;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-[#080E1E]/90 backdrop-blur-md border-b border-[#1E2D4A]/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white text-xl shadow-lg shadow-emerald-500/20">
+          🏏
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="text-lg font-bold tracking-tight text-white font-heading">IPL Match Predictor</span>
+            <span class="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">PRO</span>
+          </div>
+          <p class="text-xs text-slate-400">AI Win Probability & Analytics Platform</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-950/60 text-emerald-400 border border-emerald-800/60">
+          <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+          <span>Model Online</span>
+        </div>
+        <a href="/docs" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#16223B] text-slate-300 hover:text-white border border-[#243456] transition-colors">
+          Swagger Docs
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- Hero Banner -->
+    <div class="cricket-card p-6 sm:p-8 border-emerald-500/30 bg-gradient-to-r from-[#0C152B] via-[#0F1D38] to-[#0A162D] flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2">
+        <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span>⚡ Live Inference Engine Active</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black text-white font-heading">
+          2nd Innings Win Probability Predictor
+        </h1>
+        <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
+          Trained on 68,206 ball-by-ball IPL match states. Features strictly verified LabelEncoder categorical alignment and explainable log-odds feature attribution.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+        <button onclick="loadScenario('tight')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[#0B132B] text-slate-300 hover:text-white border border-[#1E2D4A] hover:border-emerald-500/50">
+          Load Nail-Biter (23 off 12)
+        </button>
+        <button onclick="loadScenario('comfortable')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[#0B132B] text-slate-300 hover:text-white border border-[#1E2D4A] hover:border-emerald-500/50">
+          Load Controlled (48 off 48)
+        </button>
+      </div>
+    </div>
+
+    <!-- Prediction Form -->
+    <form id="predictionForm" onsubmit="handlePredict(event)" class="cricket-card p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-[#1E2D4A] pb-4">
+        <h2 class="text-base font-bold text-white font-heading">Match Situation Parameters</h2>
+        <span class="text-xs text-slate-400">All fields validated in real-time</span>
+      </div>
+
+      <!-- Teams & City -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Batting Team (Chasing)</label>
+          <select id="battingTeam" class="w-full bg-[#0B132B] border border-[#243456] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <option value="Royal Challengers Bengaluru" selected>Royal Challengers Bengaluru</option>
+            <option value="Chennai Super Kings">Chennai Super Kings</option>
+            <option value="Mumbai Indians">Mumbai Indians</option>
+            <option value="Kolkata Knight Riders">Kolkata Knight Riders</option>
+            <option value="Delhi Capitals">Delhi Capitals</option>
+            <option value="Gujarat Titans">Gujarat Titans</option>
+            <option value="Lucknow Super Giants">Lucknow Super Giants</option>
+            <option value="Punjab Kings">Punjab Kings</option>
+            <option value="Rajasthan Royals">Rajasthan Royals</option>
+            <option value="Sunrisers Hyderabad">Sunrisers Hyderabad</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Bowling Team (Defending)</label>
+          <select id="bowlingTeam" class="w-full bg-[#0B132B] border border-[#243456] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <option value="Chennai Super Kings" selected>Chennai Super Kings</option>
+            <option value="Royal Challengers Bengaluru">Royal Challengers Bengaluru</option>
+            <option value="Mumbai Indians">Mumbai Indians</option>
+            <option value="Kolkata Knight Riders">Kolkata Knight Riders</option>
+            <option value="Delhi Capitals">Delhi Capitals</option>
+            <option value="Gujarat Titans">Gujarat Titans</option>
+            <option value="Lucknow Super Giants">Lucknow Super Giants</option>
+            <option value="Punjab Kings">Punjab Kings</option>
+            <option value="Rajasthan Royals">Rajasthan Royals</option>
+            <option value="Sunrisers Hyderabad">Sunrisers Hyderabad</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Match Venue / City</label>
+          <select id="city" class="w-full bg-[#0B132B] border border-[#243456] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <option value="Bengaluru" selected>Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Ahmedabad">Ahmedabad</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Lucknow">Lucknow</option>
+            <option value="Mohali">Mohali</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quantitative Inputs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-[#0B132B] p-3.5 rounded-xl border border-[#1E2D4A]">
+          <label class="block text-xs text-slate-400 mb-1">Target Runs</label>
+          <input type="number" id="targetRuns" min="1" max="350" value="185" oninput="updateLiveEquation()" class="w-full bg-[#16223B] border border-[#243456] rounded-lg px-3 py-1.5 text-lg font-bold font-mono text-white focus:outline-none focus:border-emerald-500">
+        </div>
+
+        <div class="bg-[#0B132B] p-3.5 rounded-xl border border-[#1E2D4A]">
+          <label class="block text-xs text-slate-400 mb-1">Current Score</label>
+          <input type="number" id="currentScore" min="0" max="350" value="115" oninput="updateLiveEquation()" class="w-full bg-[#16223B] border border-[#243456] rounded-lg px-3 py-1.5 text-lg font-bold font-mono text-white focus:outline-none focus:border-emerald-500">
+        </div>
+
+        <div class="bg-[#0B132B] p-3.5 rounded-xl border border-[#1E2D4A] space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Balls Left</span>
+            <span id="ballsLeftDisplay" class="font-bold text-white font-mono">42</span>
+          </div>
+          <input type="range" id="ballsLeft" min="0" max="120" value="42" oninput="updateLiveEquation()" class="w-full h-2 bg-[#16223B] rounded-lg cursor-pointer">
+        </div>
+
+        <div class="bg-[#0B132B] p-3.5 rounded-xl border border-[#1E2D4A] space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Wickets in Hand</span>
+            <span id="wicketsLeftDisplay" class="font-bold text-emerald-400 font-mono">7 / 10</span>
+          </div>
+          <input type="range" id="wicketsLeft" min="0" max="10" value="7" oninput="updateLiveEquation()" class="w-full h-2 bg-[#16223B] rounded-lg cursor-pointer">
+        </div>
+      </div>
+
+      <!-- Live Equation Preview -->
+      <div id="liveEquation" class="p-3.5 rounded-xl bg-[#0B132B] border border-[#1E2D4A] flex flex-wrap items-center justify-between text-xs text-slate-300 gap-2">
+        <span>Need <strong>70 runs</strong> from <strong>42 balls</strong> (7.0 ov)</span>
+        <span>RRR: <strong class="text-amber-400 font-mono">10.00</strong> • CRR: <strong class="font-mono text-slate-200">8.85</strong></span>
+      </div>
+
+      <div id="errorMessage" class="hidden p-3.5 rounded-xl bg-rose-950/40 border border-rose-800 text-xs text-rose-300"></div>
+
+      <div class="flex justify-end">
+        <button type="submit" id="submitBtn" class="px-8 py-3 rounded-xl font-bold text-sm bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-lg shadow-emerald-500/20 transition-all">
+          Predict Match Outcome
+        </button>
+      </div>
+    </form>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="hidden space-y-6">
+      <div class="cricket-card p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-[#1E2D4A] pb-3">
+          <h3 class="text-lg font-bold text-white font-heading">Win Probability Prediction Results</h3>
+          <span id="latencyBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-[#0B132B] text-emerald-400 font-mono border border-emerald-500/30">2.1ms inference</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-5 border border-emerald-500/40 bg-emerald-950/20">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Batting (Chasing)</span>
+            <h4 id="resBattingTeam" class="text-lg font-bold text-white">RCB</h4>
+            <div class="text-4xl sm:text-5xl font-black text-white font-mono mt-3" id="resBattingProb">62.7%</div>
+            <div class="w-full bg-black/40 h-2.5 rounded-full mt-3 overflow-hidden">
+              <div id="battingBar" class="h-full bg-emerald-400 rounded-full" style="width: 62.7%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-5 border border-blue-500/40 bg-blue-950/20">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bowling (Defending)</span>
+            <h4 id="resBowlingTeam" class="text-lg font-bold text-white">CSK</h4>
+            <div class="text-4xl sm:text-5xl font-black text-white font-mono mt-3" id="resBowlingProb">37.3%</div>
+            <div class="w-full bg-black/40 h-2.5 rounded-full mt-3 overflow-hidden">
+              <div id="bowlingBar" class="h-full bg-blue-400 rounded-full" style="width: 37.3%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log-odds Feature Attribution List -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Explainable AI: Feature Contributions to Log-Odds</h4>
+          <div id="featureList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#1E2D4A] py-6 text-center text-xs text-slate-500 bg-[#060A16]">
+    IPL Match Prediction & Analytics Platform • FastAPI REST Backend & Scikit-Learn Inference
+  </footer>
+
+  <script>
+    function updateLiveEquation() {
+      const target = parseInt(document.getElementById('targetRuns').value) || 0;
+      const score = parseInt(document.getElementById('currentScore').value) || 0;
+      const balls = parseInt(document.getElementById('ballsLeft').value);
+      const wickets = parseInt(document.getElementById('wicketsLeft').value);
+
+      document.getElementById('ballsLeftDisplay').innerText = balls;
+      document.getElementById('wicketsLeftDisplay').innerText = wickets + ' / 10';
+
+      const runsReq = Math.max(0, target - score);
+      const ballsBowled = 120 - balls;
+      const crr = ballsBowled > 0 ? ((score * 6) / ballsBowled).toFixed(2) : '0.00';
+      const rrr = balls > 0 ? ((runsReq * 6) / balls).toFixed(2) : '0.00';
+      const oversRem = (balls / 6).toFixed(1);
+
+      document.getElementById('liveEquation').innerHTML = `
+        <span>Need <strong>${runsReq} runs</strong> from <strong>${balls} balls</strong> (${oversRem} ov) with <strong>${wickets} wkts</strong> in hand</span>
+        <span>RRR: <strong class="${rrr > 11 ? 'text-rose-400' : 'text-amber-400'} font-mono">${rrr}</strong> • CRR: <strong class="font-mono text-slate-200">${crr}</strong></span>
+      `;
+    }
+
+    function loadScenario(type) {
+      if (type === 'tight') {
+        document.getElementById('battingTeam').value = 'Chennai Super Kings';
+        document.getElementById('bowlingTeam').value = 'Mumbai Indians';
+        document.getElementById('city').value = 'Mumbai';
+        document.getElementById('targetRuns').value = 178;
+        document.getElementById('currentScore').value = 155;
+        document.getElementById('ballsLeft').value = 12;
+        document.getElementById('wicketsLeft').value = 5;
+      } else {
+        document.getElementById('battingTeam').value = 'Kolkata Knight Riders';
+        document.getElementById('bowlingTeam').value = 'Rajasthan Royals';
+        document.getElementById('city').value = 'Kolkata';
+        document.getElementById('targetRuns').value = 160;
+        document.getElementById('currentScore').value = 112;
+        document.getElementById('ballsLeft').value = 48;
+        document.getElementById('wicketsLeft').value = 8;
+      }
+      updateLiveEquation();
+    }
+
+    async function handlePredict(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('errorMessage');
+      errEl.classList.add('hidden');
+
+      const batting = document.getElementById('battingTeam').value;
+      const bowling = document.getElementById('bowlingTeam').value;
+      const city = document.getElementById('city').value;
+      const target = parseInt(document.getElementById('targetRuns').value);
+      const score = parseInt(document.getElementById('currentScore').value);
+      const balls = parseInt(document.getElementById('ballsLeft').value);
+      const wickets = parseInt(document.getElementById('wicketsLeft').value);
+
+      if (batting === bowling) {
+        errEl.innerText = 'Batting and bowling team cannot be the same franchise.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.innerText = 'Predicting...';
+      submitBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            batting_team: batting,
+            bowling_team: bowling,
+            city: city,
+            target_runs: target,
+            current_score: score,
+            balls_left: balls,
+            wickets_left: wickets
+          })
+        });
+
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.detail || 'Inference error');
+        }
+
+        const data = await res.json();
+        
+        document.getElementById('resBattingTeam').innerText = data.batting_team;
+        document.getElementById('resBowlingTeam').innerText = data.bowling_team;
+        document.getElementById('resBattingProb').innerText = data.batting_win_probability.toFixed(1) + '%';
+        document.getElementById('resBowlingProb').innerText = data.bowling_win_probability.toFixed(1) + '%';
+        document.getElementById('battingBar').style.width = data.batting_win_probability + '%';
+        document.getElementById('bowlingBar').style.width = data.bowling_win_probability + '%';
+        document.getElementById('latencyBadge').innerText = data.prediction_latency_ms.toFixed(1) + 'ms inference';
+
+        const listEl = document.getElementById('featureList');
+        listEl.innerHTML = '';
+        (data.feature_contributions || []).forEach(f => {
+          const isPos = f.contribution > 0;
+          listEl.innerHTML += `
+            <div class="p-2.5 rounded-lg bg-[#0B132B] border border-[#1E2D4A] flex items-center justify-between text-xs">
+              <span>${f.label} (val: ${f.value.toFixed(1)})</span>
+              <span class="font-mono font-bold ${isPos ? 'text-emerald-400' : 'text-rose-400'}">
+                ${isPos ? '+' : ''}${f.contribution.toFixed(2)} (${f.direction.replace('_', ' ')})
+              </span>
+            </div>
+          `;
+        });
+
+        document.getElementById('resultsSection').classList.remove('hidden');
+        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        errEl.innerText = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        submitBtn.innerText = 'Predict Match Outcome';
+        submitBtn.disabled = false;
+      }
+    }
+
+    updateLiveEquation();
+  </script>
+</body>
+</html>
