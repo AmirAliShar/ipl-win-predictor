@@ -15,7 +15,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, health 
     { id: 'predictor', label: 'Match Predictor', icon: Sparkles },
     { id: 'dashboard', label: 'Dashboard', icon: Activity },
     { id: 'analytics', label: 'Analytics & Metrics', icon: BarChart3 },
-    { id: 'model-info', label: 'Model Architecture', icon: Brain },
     { id: 'history', label: 'Recent History', icon: History },
   ];
 

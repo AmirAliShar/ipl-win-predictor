@@ -147,10 +147,6 @@ export const App: React.FC = () => {
           <AnalyticsPage modelInfo={modelInfo} />
         )}
 
-        {activeTab === 'model-info' && (
-          <ModelInfoPage modelInfo={modelInfo} />
-        )}
-
         {activeTab === 'history' && (
           <HistoryPage
             history={history}

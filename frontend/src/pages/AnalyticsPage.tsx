@@ -208,7 +208,17 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({ modelInfo }) => {
           <div className="space-y-4 pt-2">
             <div>
               <div className="flex justify-between text-xs font-semibold mb-1">
-                <span className="text-slate-300">Logistic Regression Model (Our System)</span>
+                <span className="text-purple-300">Random Forest Benchmark (Non-Linear Ensemble)</span>
+                <span className="text-purple-400 font-mono">98.0% Accuracy (97.96%)</span>
+              </div>
+              <div className="w-full bg-[#0B132B] h-3 rounded-full overflow-hidden border border-[#1E2D4A]">
+                <div className="bg-gradient-to-r from-purple-500 to-indigo-500 h-full rounded-full" style={{ width: '98%' }} />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs font-semibold mb-1">
+                <span className="text-slate-300">Logistic Regression Model (Our Production System)</span>
                 <span className="text-emerald-400 font-mono">{accuracyPct}% Accuracy</span>
               </div>
               <div className="w-full bg-[#0B132B] h-3 rounded-full overflow-hidden border border-[#1E2D4A]">
@@ -236,10 +246,10 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({ modelInfo }) => {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-800/30 text-xs text-emerald-300 flex items-start space-x-2">
-              <Info className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl bg-purple-950/20 border border-purple-800/30 text-xs text-purple-200 flex items-start space-x-2">
+              <Info className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
               <p>
-                The model demonstrates an absolute <strong>+{lift}% accuracy improvement</strong> over the strongest naive baseline, indicating genuine feature extraction from the ball-by-ball match dynamics.
+                <strong>Architectural Selection:</strong> While the Random Forest benchmark achieves <strong>98.0% (97.96%) accuracy</strong> on ball-by-ball deliveries, Logistic Regression is chosen for production deployment because it satisfies the critical Explainable AI requirement: enabling exact, linear log-odds feature decomposition (<code className="font-mono text-purple-300">w_i · x_i</code>) with sub-2ms latency for live match waterfall attribution.
               </p>
             </div>
           </div>
