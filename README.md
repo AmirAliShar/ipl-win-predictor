@@ -349,88 +349,6 @@ IPL cricket project/
 
 FastAPI provides interactive Swagger documentation automatically at `http://localhost:8000/docs`.
 
-### Core Endpoints
-
-#### 1. `GET /api/health`
-Returns system status and model artifact availability.
-```json
-{
-  "status": "healthy",
-  "model_status": {
-    "loaded": true,
-    "model_type": "LogisticRegression",
-    "classes": [0, 1],
-    "feature_count": 8
-  },
-  "version": "1.0.0"
-}
-```
-
-#### 2. `GET /api/metadata`
-Returns supported teams, venues, feature order, and sample match data.
-
-#### 3. `POST /api/predict`
-Calculates win probability and feature contributions.
-**Request:**
-```json
-{
-  "batting_team": "Royal Challengers Bengaluru",
-  "bowling_team": "Chennai Super Kings",
-  "city": "Bengaluru",
-  "target_runs": 185,
-  "current_score": 115,
-  "balls_left": 42,
-  "wickets_left": 7
-}
-```
-**Response:**
-```json
-{
-  "batting_team": "Royal Challengers Bengaluru",
-  "bowling_team": "Chennai Super Kings",
-  "city": "Bengaluru",
-  "batting_win_probability": 62.67,
-  "bowling_win_probability": 37.33,
-  "situation": {
-    "runs_required": 70,
-    "balls_remaining": 42,
-    "overs_remaining": 7.0,
-    "overs_completed": 13.0,
-    "wickets_remaining": 7,
-    "current_run_rate": 8.85,
-    "required_run_rate": 10.00,
-    "match_state": "in_progress"
-  },
-  "feature_contributions": [
-    {
-      "feature": "wickets_left",
-      "label": "Wickets in Hand",
-      "value": 7.0,
-      "coefficient": 0.54559,
-      "contribution": 3.819,
-      "direction": "favors_batting"
-    },
-    {
-      "feature": "rrr",
-      "label": "Required Run Rate (RRR)",
-      "value": 10.0,
-      "coefficient": -0.40011,
-      "contribution": -4.001,
-      "direction": "favors_bowling"
-    }
-  ],
-  "prediction_latency_ms": 1.85,
-  "model_version": "1.0.0-logistic-regression"
-}
-```
-
-#### 4. `GET /api/model-info`
-Returns full mathematical weights, evaluation metrics, and calibration analysis.
-
-#### 5. `GET /api/history` & `DELETE /api/history`
-Retrieves or clears the session inference audit log.
-
----
 
 ## 🚀 Quickstart & Local Installation
 
@@ -471,28 +389,6 @@ The platform includes a comprehensive automated test suite covering model integr
 python -m pytest backend/tests -v
 ```
 
-**Results (19 passed):**
-- `test_root_endpoint`: PASSED
-- `test_health_endpoint`: PASSED
-- `test_metadata_endpoint`: PASSED
-- `test_model_info_endpoint`: PASSED
-- `test_predict_success`: PASSED
-- `test_predict_same_team_fails_validation`: PASSED
-- `test_predict_invalid_target_fails`: PASSED
-- `test_history_endpoints`: PASSED
-- `test_model_loader_singleton`: PASSED
-- `test_model_loaded_successfully`: PASSED
-- `test_expected_features_contract`: PASSED
-- `test_model_inference_on_sample_vector`: PASSED
-- `test_valid_match_prediction`: PASSED
-- `test_target_already_achieved_terminal_state`: PASSED
-- `test_all_out_terminal_state`: PASSED
-- `test_balls_exhausted_terminal_state`: PASSED
-- `test_tied_match_state`: PASSED
-- `test_unknown_team_raises_value_error`: PASSED
-- `test_history_logging`: PASSED
-
----
 
 ## 🐳 Docker & Containerized Deployment
 
